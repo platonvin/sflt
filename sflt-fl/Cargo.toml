@@ -1,0 +1,25 @@
+[package]
+name = "sflt-fl"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+glow = ["sflt-common/glow"]
+wgpu = ["sflt-common/wgpu"]
+
+[dependencies]
+fpsdk = { git = "https://github.com/estroBiologist/fpsdk.git", branch = "threadsafe" }
+log = "0.4.27"
+simple-logging = "2.0"
+raw-window-handle = "0.5.2"
+sflt-common = { workspace = true, features = ["fl"] }
+baseview = { git = "https://github.com/estroBiologist/baseview.git" }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61.1", features = ["Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.4"

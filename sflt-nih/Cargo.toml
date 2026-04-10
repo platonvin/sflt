@@ -1,0 +1,18 @@
+[package]
+name = "sflt-nih"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "sflt_nih"
+crate-type = ["cdylib"]
+
+[features]
+glow = ["sflt-common/glow", "nih_plug_egui/opengl"]
+wgpu = ["sflt-common/wgpu", "nih_plug_egui/wgpu"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/estroBiologist/nih-plug.git", branch = "sflt-fixes" }
+sflt-common = { workspace = true, features = ["nih"] }
+lerp = "0.5.0"
+nih_plug_egui = { git = "https://github.com/estroBiologist/nih-plug.git", branch = "sflt-fixes", features=["default_fonts"], default-features = false }

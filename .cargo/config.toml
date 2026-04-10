@@ -1,0 +1,24 @@
+[alias]
+xtask = "run --package xtask --"
+x = "xtask"
+install-fl = "run --package xtask -- install-fl"
+i = "install-fl"
+fgr = "-Z build-std=std,panic_abort build -p sflt-fl --features glow --profile release"
+fgn = "-Z build-std=std,panic_abort build -p sflt-fl --features glow --profile native"
+fwr = "-Z build-std=std,panic_abort build -p sflt-fl --features wgpu --profile release"
+fwn = "-Z build-std=std,panic_abort build -p sflt-fl --features wgpu --profile native"
+
+[env]
+RUST_BACKTRACE = "short"
+
+[profile.native]
+rustflags = ["-C", "target-cpu=native"]
+
+# [target.x86_64-pc-windows-msvc]
+# linker = "rust-lld"
+# rustflags = ["-C", "linker=lld-link", "-Z", "threads=8"]
+
+# [unstable]
+# codegen-backend = true
+# [profile.dev]
+# codegen-backend = "cranelift"

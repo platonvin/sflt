@@ -1,0 +1,37 @@
+cargo-features = ["profile-rustflags"]
+
+[workspace]
+resolver = "3"
+members = ["sflt-fl", "sflt-common", "sflt-nih", "xtask", "sfl2"]
+
+[workspace.dependencies]
+sflt-common = { path = "sflt-common" }
+sfl2 = { path = "sfl2" }
+
+[patch.'https://github.com/RustAudio/baseview.git']
+baseview = { git = "https://github.com/estroBiologist/baseview.git" }
+
+[patch.'https://github.com/BillyDM/egui-baseview.git']
+egui-baseview = { git = "https://github.com/estroBiologist/egui-baseview.git" }
+
+[profile.release]
+# we abort anyway when the panic reaches the language boundary, smaller filesize
+panic = "abort"
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+overflow-checks = false
+debug-assertions = false
+
+[profile.native]
+inherits = "release"
+
+# so it does not build with full fucking LTO
+[profile.release.package.xtask]
+opt-level = 1
+debug = true
+strip = false
+codegen-units = 16
+overflow-checks = true
+debug-assertions = true

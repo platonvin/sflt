@@ -16,8 +16,6 @@ For **glow** rendering: `cargo build -p=sflt-fl --features=glow --release`
 
 The resulting binary will be placed in `target/release/`.
 
-For **Windows**, you can run `cargo i` to copy native FL Studio plugin to its Generators (i.e. install).
-
 To compile the **VST3/CLAP** version of SFLT, use this command instead:
 
 For **wgpu** rendering: `cargo xtask bundle sflt-nih --features=wgpu --release` \
@@ -26,6 +24,13 @@ For **glow** rendering: `cargo xtask bundle sflt-nih --features=glow --release`
 The resulting binary will be placed in `target/bundled/`.
 
 For a non-optimized debug build, just omit the `--release` part from any of these commands. (If you needed me to tell you that, maybe brush up on your Rust skills before diving into the codebase.)
+
+For **Windows**, you can run `cargo i` to copy native FL Studio plugin to its Generators (i.e. install).
+A local (-march=native) installation could be
+```bash
+sflt> cargo -Z"build-std=std,panic_abort" build -p sflt-fl --features glow --profile native
+sflt> cargo i
+```
 
 > NOTE: You should **NOT** try to compile both versions of SFLT at once. The `sflt-common` crate conditionally enables and disables certain parts of its code based on the `fl` feature flag. This will lead to messed up builds if you try to compile FL and non-FL versions in one go, because of [feature unification](https://doc.rust-lang.org/cargo/reference/features.html#feature-unification) in Cargo.
 
